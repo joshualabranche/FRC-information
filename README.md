@@ -144,8 +144,25 @@ Ensure your `frc2027-py314` Conda environment is active in your project root:
 ---
 
 ## 3. Team Notes & Future Updates (Editable Log)
-- **Current Hardware Baseline:** WCP Swerve drivetrain with Kraken X60 drive motors, Kraken X44 steer motors, CANcoders, Pigeon 2 (`ID 19`), and CANivore (`"ctre"`).
+- **Current Hardware Baseline:** WCP Swerve drivetrain with Kraken X60 drive motors, Kraken X44 steer motors, CANcoders, Pigeon 2, and CANivore (`"ctre"`).
 - **Pending Updates to Track:**
   - [ ] Upgrade `robotpy` and Python environment from `2027.0.0a6` (Python 3.14) to `2027.0.0a9` / `beta-1` (Python 3.15) once `x86_64` Linux native wheels are published on PyPI.
   - [ ] Confirm Systemcore OS `.llupdate` image version and install matching `canivore-usb` `.ipk` package on hardware.
   - [ ] Port custom PID gains (`steerGains`, `driveGains`), `TorqueCurrentFOC` mode (if using Phoenix Pro), and current limits into `generated/tuner_constants.py`.
+
+
+## 4. Basics of robotpy
+### Documentation:
+- **Python Setup WPILib:** https://docs.wpilib.org/en/stable/docs/zero-to-robot/step-2/python-setup.html
+- **API Information:** https://robotpy.readthedocs.io/en/stable/
+- **FRC Python Programming:** https://docs.wpilib.org/en/stable/docs/software/python/index.html
+
+### Basic Commands Overview
+- Execute each commands via python3 -m robotpy <command>
+| Command | Purpose |
+| :--- | :--- |
+| init | Scaffolds a new robot project by creating an empty robot.py and a starter pyproject.toml in your current directory. |
+| sync | Reads pyproject.toml, installs required packages into your local environment, and downloads/caches the matching ARM64 wheels for offline robot deployment. |
+| sim | Launches the local WPILib robot simulator (SimGUI) so you can test code and connect dashboards like AdvantageScope without physical hardware. |
+| test | Runs pytest unit tests against your robot code to catch syntax errors, bad imports, or broken autonomous/teleop routines before deploying. |
+| deploy | Runs test, uploads your cached wheels and project code to the robot controller over SSH/SFTP, and restarts the robot process. |
