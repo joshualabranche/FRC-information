@@ -159,6 +159,7 @@ Ensure your `frc2027-py314` Conda environment is active in your project root:
 
 ### Basic Commands Overview
 - Execute each commands via python3 -m robotpy <command>
+
 | Command | Purpose |
 | :--- | :--- |
 | init | Scaffolds a new robot project by creating an empty robot.py and a starter pyproject.toml in your current directory. |
